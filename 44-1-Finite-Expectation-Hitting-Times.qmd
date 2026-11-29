@@ -1,0 +1,275 @@
+# Lecture 44.1 Finite Expectation of Hitting Times
+
+## A Condition for Finite Expectation Hitting Times
+
+Throughout this lecture we work in the **canonical setting** of Lecture 42.2. Thus $\mathbb{N}_0 = \{0, 1, 2, \dots\}$, $\overline{\mathbb{N}}_0 := \mathbb{N}_0 \cup \{\infty\}$, $(S, \mathcal{B})$ is a non-empty measurable state space, and $q : S \times \mathcal{B} \to [0, 1]$ is a Markov kernel. Moreover, $\Omega = S^{\mathbb{N}_0}$, $\mathcal{F} = \mathcal{B}^{\otimes \mathbb{N}_0}$, $X_n(\omega) = \omega_n$ is the $n$-th coordinate map, and $\mathcal{F}_n = \sigma(X_0, \dots, X_n)$. For each $x \in S$, $\mathbb{P}^x$ is the unique probability measure on $(\Omega, \mathcal{F})$ under which $X = (X_n)_{n \in \mathbb{N}_0}$ is a time-homogeneous Markov chain with one-step transition kernel $q$ and $\mathbb{P}^x(X_0 = x) = 1$, and $\mathbb{E}^x$ denotes the corresponding expectation. As in Lecture 43.1, $\mathcal{B}_b(S)$ denotes the space of bounded $\mathcal{B}$-measurable functions $f : S \to \mathbb{R}$, $\mathcal{B}_+(S)$ denotes the space of $\mathcal{B}/\mathcal{B}([0, \infty])$-measurable functions $f : S \to [0, \infty]$, and $\mathbf{1}$ denotes the constant function $\mathbf{1}(y) \equiv 1$.
+
+Recall from @def-subprob-kernel that for $B \in \mathcal{B}$ the **restricted kernel** $q_B$ and its operator $Q_B$ are given by
+$$
+q_B(x, A) := q(x, A \cap B), \quad \text{i.e.,} \, q_B(x, \mathrm{d}y) = \mathbf{1}_B(y)\, q(x, \mathrm{d}y), 
+$$
+for all $x \in S$, $A \in \mathcal{B}$, and, for $f \in \mathcal{B}_b(S)$ or $f \in \mathcal{B}_+(S)$,
+$$
+(Q_B f)(x) = \int_S q_B(x, \mathrm{d}y)\, f(y) = \int_B q(x, \mathrm{d}y)\, f(y), \, x \in S.
+$$ {#eq-qb-operator}
+By @rem-subprob-properties, $Q_B$ is a positive (hence monotone) sub-Markovian operator, linear on $\mathcal{B}_b(S)$, and $Q_B f = Q_B(\mathbf{1}_B f)$ depends only on the restriction $f|_B$. Moreover (@eq-taboo-iterates), for $f \in \mathcal{B}_b(S)$ or $f \in \mathcal{B}_+(S)$, $k \in \mathbb{N}_0$, and $x \in S$,
+$$
+(Q_{B^c}^k f)(x) = \mathbb{E}^x\big[\mathbf{1}_{B^c}(X_1) \cdots \mathbf{1}_{B^c}(X_k)\, f(X_k)\big],
+$$ {#eq-taboo-iterates-recall}
+where $Q_{B^c}^k$ is the $k$-fold composition of $Q_{B^c}$ and $Q_{B^c}^0$ is the identity.
+
+Recall also from @def-hitting-time that the **hitting time** (or first entrance time) of $B \in \mathcal{B}$ is the path functional $T_B : S^{\mathbb{N}_0} \to \overline{\mathbb{N}}_0$,
+$$
+T_B(\underline{x}) := \inf\{n \ge 0 : x_n \in B\}, \quad \underline{x} = (x_0, x_1, \dots) \in S^{\mathbb{N}_0},
+$$ {#eq-hitting-time}
+with the convention $\inf \emptyset = \infty$. As in Lecture 42.2, we use the same symbol $T_B$ for the random variable $T_B(X)$, which is an $(\mathcal{F}_n)$-stopping time and in particular measurable (@rem-measurability-stopping). For every path and every $n \in \mathbb{N}_0$,
+$$
+\{T_B > n\} = \{X_0 \in B^c, X_1 \in B^c, \dots, X_n \in B^c\}.
+$$ {#eq-tail-event}
+
+We would like a general tool to guarantee that $\mathbb{E}^x[T_B] < \infty$. The following elementary tail-sum bound is useful for this purpose.
+
+::: {#lem-tail-bound}
+Let $T$ be an $\overline{\mathbb{N}}_0$-valued random variable defined on a probability space $(\Omega, \mathcal{F}, \mathbb{P})$. Then, for every integer $N \ge 1$,
+$$
+\mathbb{E}[T] \le N \sum_{k=0}^{\infty} \mathbb{P}(T > Nk).
+$$ {#eq-lem-tail-bound}
+More precisely, $\sum_{k=0}^{\infty} \mathbb{P}(T > Nk) = \mathbb{E}\big[\lceil T/N \rceil\big]$, with the convention $\lceil \infty / N \rceil := \infty$.
+:::
+
+::: {.proof}
+## Proof of @lem-tail-bound
+Fix an integer $N \ge 1$. Let $\lceil u \rceil := \min\{m \in \mathbb{Z} : m \ge u\}$ denote the ceiling of $u \in \mathbb{R}$. For any real number $u \ge 0$ and any integer $k \ge 0$, we have
+$$
+u > k \iff \lceil u \rceil \ge k + 1.
+$$
+Indeed, if $u > k$, then $\lceil u \rceil \ge u > k$, and $\lceil u \rceil$ is an integer, so $\lceil u \rceil \ge k + 1$; conversely, if $\lceil u \rceil \ge k + 1$, then $u > \lceil u \rceil - 1 \ge k$. Hence the number of integers $k \ge 0$ with $k < u$ is exactly $\lceil u \rceil$.
+
+Fix $\omega \in \Omega$. If $T(\omega) \in \mathbb{N}_0$, applying this with $u = T(\omega)/N \ge 0$ gives
+$$
+\sum_{k=0}^{\infty} \mathbf{1}_{\{T > Nk\}}(\omega)
+= \sum_{k=0}^{\infty} \mathbf{1}_{\{T(\omega)/N > k\}}
+= \left\lceil \frac{T(\omega)}{N} \right\rceil
+\ge \frac{T(\omega)}{N}.
+$$
+If $T(\omega) = \infty$, then every indicator equals $1$, so both sides of
+$$
+T \le N \left\lceil \frac{T}{N} \right\rceil = N \sum_{k=0}^{\infty} \mathbf{1}_{\{T > Nk\}}
+$$
+equal $\infty$. Thus this inequality holds everywhere on $\Omega$. The summands are non-negative and measurable, so taking expectations and applying Tonelli's theorem (equivalently, the Monotone Convergence Theorem for the partial sums) to interchange expectation and summation yields
+$$
+\mathbb{E}[T] \le N\, \mathbb{E}\!\left[ \left\lceil \frac{T}{N} \right\rceil \right] = N \sum_{k=0}^{\infty} \mathbb{E}\big[ \mathbf{1}_{\{T > Nk\}} \big] = N \sum_{k=0}^{\infty} \mathbb{P}(T > Nk),
+$$
+which completes the proof.
+:::
+
+::: {#prp-uniform-hitting}
+Let $B \in \mathcal{B}$. Suppose there exist an integer $N \ge 1$ and a constant $\delta \in (0, 1]$ (uniform in $x$) such that
+$$
+\mathbb{P}^x(T_B \le N) \ge \delta \quad \text{for all } x \in B^c.
+$$ {#eq-uniform-reach}
+Then for all $x \in S$ and all $k \in \mathbb{N}_0$,
+$$
+\mathbb{P}^x(T_B > kN) \le (1 - \delta)^k, \quad \text{and} \quad \sup_{x \in S} \mathbb{E}^x[T_B] \le \frac{N}{\delta} < \infty.
+$$
+In particular, $\mathbb{P}^x(T_B < \infty) = 1$ for all $x \in S$.
+:::
+
+The restriction $\delta \le 1$ costs nothing: if $B^c \neq \emptyset$, then @eq-uniform-reach forces $\delta \le 1$; if $B^c = \emptyset$, the hypothesis is vacuous and any $\delta \in (0, 1]$ may be used.
+
+::: {.proof}
+## Proof of @prp-uniform-hitting
+If $x \in B$, then $X_0 = x \in B$ $\mathbb{P}^x$-almost surely, so $T_B = 0$ $\mathbb{P}^x$-almost surely, $\mathbb{P}^x(T_B > kN) = 0$ for all $k$, and $\mathbb{E}^x[T_B] = 0$. In particular, if $B^c = \emptyset$ there is nothing to prove. Assume therefore that $B^c \neq \emptyset$, and put
+$$
+\alpha := 1 - \delta \in [0, 1).
+$$
+It remains to bound $\mathbb{P}^x(T_B > kN)$ and $\mathbb{E}^x[T_B]$ uniformly over $x \in B^c$.
+
+**Step 1: tail probabilities as iterates of $Q_{B^c}$.** Let $x \in B^c$ and $n \in \mathbb{N}_0$. By @eq-tail-event and since $\mathbf{1}_{B^c}(X_0) = \mathbf{1}_{B^c}(x) = 1$ $\mathbb{P}^x$-almost surely, @eq-taboo-iterates-recall with $f = \mathbf{1}$ gives
+$$
+\begin{aligned}
+\mathbb{P}^x(T_B > n) &= \mathbb{E}^x\big[\mathbf{1}_{B^c}(X_0)\, \mathbf{1}_{B^c}(X_1) \cdots \mathbf{1}_{B^c}(X_n)\big]\\
+&= \mathbb{E}^x\big[\mathbf{1}_{B^c}(X_1) \cdots \mathbf{1}_{B^c}(X_n)\big]\\
+&= (Q_{B^c}^n \mathbf{1})(x).
+\end{aligned}
+$$ {#eq-qb-power}
+This identity is specific to $x \in B^c$: for $x \in B$, the left-hand side is $0$, whereas $(Q_{B^c}^n \mathbf{1})(x) = \mathbb{P}^x(X_1 \in B^c, \dots, X_n \in B^c)$ may be positive for $n \ge 1$. Consequently, the hypothesis controls $Q_{B^c}^N \mathbf{1}$ **only on $B^c$**: for every $x \in B^c$,
+$$
+(Q_{B^c}^N \mathbf{1})(x) = \mathbb{P}^x(T_B > N) = 1 - \mathbb{P}^x(T_B \le N) \le 1 - \delta = \alpha.
+$$ {#eq-one-block}
+
+**Step 2: geometric decay on $B^c$.** For $k \in \mathbb{N}_0$, put
+$$
+u_k := \sup_{x \in B^c} (Q_{B^c}^{kN} \mathbf{1})(x) \in [0, 1].
+$$
+Then $u_0 = 1$. Since $Q_{B^c} g = Q_{B^c}(\mathbf{1}_{B^c} g)$ for every $g \in \mathcal{B}_b(S)$ and $N \ge 1$, we have $Q_{B^c}^N g = Q_{B^c}^{N-1} Q_{B^c}(\mathbf{1}_{B^c} g) = Q_{B^c}^N (\mathbf{1}_{B^c} g)$. Apply this to $g = Q_{B^c}^{kN} \mathbf{1} \in \mathcal{B}_b(S)$. By definition of $u_k$, we have $0 \le \mathbf{1}_{B^c}\, Q_{B^c}^{kN} \mathbf{1} \le u_k \mathbf{1}$ pointwise on $S$ (on $B$ the left-hand side vanishes). Hence, by monotonicity and linearity of $Q_{B^c}^N$ and by @eq-one-block, for every $x \in B^c$,
+$$
+(Q_{B^c}^{(k+1)N} \mathbf{1})(x)
+= \big(Q_{B^c}^{N} (\mathbf{1}_{B^c}\, Q_{B^c}^{kN} \mathbf{1})\big)(x)
+\le u_k\, (Q_{B^c}^{N} \mathbf{1})(x)
+\le \alpha\, u_k.
+$$
+Taking the supremum over $x \in B^c$ yields $u_{k+1} \le \alpha u_k$, and therefore $u_k \le \alpha^k$ for all $k \in \mathbb{N}_0$. By @eq-qb-power, this means
+$$
+\mathbb{P}^x(T_B > kN) \le (1 - \delta)^k \quad \text{for all } x \in B^c,\; k \in \mathbb{N}_0.
+$$
+
+It is essential here that the supremum is taken over $B^c$ only. The bound $\sup_{x \in S} (Q_{B^c}^{kN} \mathbf{1})(x) \le \alpha^k$ is false in general: for $S = \{a, b\}$, $B = \{b\}$, $q(a, a) = 1 - p$, $q(a, b) = p$, $q(b, a) = 1$ with $p \in (0, 1)$, the hypothesis holds with $N = 1$, $\delta = p$, but $(Q_{B^c}^k \mathbf{1})(b) = (1 - p)^{k-1} > \alpha^k$.
+
+**Step 3: the mean.** Fix $x \in B^c$. Applying @lem-tail-bound to $T_B$ under $\mathbb{P}^x$ and using Step 2,
+$$
+\mathbb{E}^x[T_B]
+\le N \sum_{k=0}^{\infty} \mathbb{P}^x(T_B > kN)
+\le N \sum_{k=0}^{\infty} \alpha^k = \frac{N}{1 - \alpha} = \frac{N}{\delta} < \infty.
+$$
+Since this bound does not depend on $x \in B^c$ and $\mathbb{E}^x[T_B] = 0$ for $x \in B$, we conclude that $\sup_{x \in S} \mathbb{E}^x[T_B] \le N/\delta$. Finally, $\mathbb{E}^x[T_B] < \infty$ forces $\mathbb{P}^x(T_B = \infty) = 0$.
+:::
+
+::: {.remark}
+Probabilistically, Step 2 is the Markov property applied at the times $N, 2N, 3N, \dots$: on $\{T_B > kN\}$ the chain sits in $B^c$ at time $kN$, and from any point of $B^c$ it fails to reach $B$ within the next $N$ steps with probability at most $1 - \delta$. Thus @prp-uniform-hitting states that if from every point $x \notin B$ the chain enters $B$ within a uniformly bounded number $N$ of steps with probability uniformly bounded away from zero, then $T_B$ has geometrically decaying tails and $\mathbb{E}^x[T_B]$ is finite, indeed uniformly bounded in $x \in S$.
+
+One scenario where this condition commonly holds is for Markov chains on a **finite state space** $S$. However, as the following example shows, the condition, and the finiteness of $\mathbb{E}^x[T_B]$, can fail on a finite state space if the chain is reducible.
+:::
+
+In the remainder of this lecture, $S$ is countable (in particular, possibly finite) with $\mathcal{B} = \mathcal{P}(S)$, and we write
+$$
+q(x, y) := q(x, \{y\}), \quad q^n(x, y) := \mathbb{P}^x(X_n = y), \quad x, y \in S,\; n \in \mathbb{N}_0.
+$$
+By the semigroup property of the transition kernels (Lecture 42.2), $q^n(x, y)$ is the $(x, y)$-entry of the $n$-th power of the transition matrix $q = (q(x, y))_{x, y \in S}$, with $q^0$ the identity matrix; in particular, $q^{m+n}(x, y) = \sum_{z \in S} q^m(x, z)\, q^n(z, y)$ (Chapman–Kolmogorov).
+
+::: {#exm-reducible-finite}
+Consider a Markov chain on a finite state space $S$ partitioned into two non-empty disjoint subsets $S = S_1 \cup S_2$ ($S_1 \cap S_2 = \emptyset$) such that $S_2$ is **closed**:
+$$
+q(x, y) = 0 \quad \text{for all } x \in S_2 \text{ and all } y \in S_1.
+$$
+By induction on $n \ge 1$, using $q^{n+1}(x, y) = \sum_{z \in S_1} q^n(x, z)\, q(z, y) + \sum_{z \in S_2} q^n(x, z)\, q(z, y)$, in which the first sum vanishes by the induction hypothesis and the second because $S_2$ is closed,
+$$
+q^n(x, y) = 0 \quad \text{for all } x \in S_2,\; y \in S_1,\; \text{and } n \ge 1.
+$$
+Consequently, if the chain starts at $x \in S_2$, it never enters $S_1$: since $X_0 = x \notin S_1$ $\mathbb{P}^x$-almost surely, countable subadditivity gives
+$$
+\mathbb{P}^x(T_{S_1} < \infty) \le \sum_{n=1}^{\infty} \sum_{y \in S_1} q^n(x, y) = 0,
+$$
+so $\mathbb{P}^x(T_{S_1} = \infty) = 1$ and hence $\mathbb{E}^x[T_{S_1}] = \infty$ for all $x \in S_2$. In particular, for $B = S_1$, the hypothesis @eq-uniform-reach fails for every $N$ and $\delta > 0$, since $\mathbb{P}^x(T_{S_1} \le N) = 0$ for $x \in S_2 \subseteq B^c$.
+:::
+
+To rule out closed proper subsets as in @exm-reducible-finite, we impose irreducibility.
+
+::: {#def-irreducible}
+A Markov chain on a non-empty countable state space $S$ with transition matrix $q = (q(x, y))_{x, y \in S}$ is said to be **irreducible** if for every pair of states $x, y \in S$ there exists an integer $n = n(x, y) \ge 1$ such that
+$$
+q^n(x, y) > 0.
+$$
+:::
+
+::: {.remark}
+Requiring only $n \ge 0$ in @def-irreducible gives an equivalent definition. For $x \neq y$ this is clear, since $q^0(x, y) = 0$. For $x = y$: if $S = \{x\}$, then $q(x, x) = 1 > 0$; otherwise, choose $y \neq x$ and $n, m \ge 1$ with $q^n(x, y) > 0$ and $q^m(y, x) > 0$, so that $q^{n+m}(x, x) \ge q^n(x, y)\, q^m(y, x) > 0$ by Chapman–Kolmogorov.
+:::
+
+::: {#cor-irreducible-finite-hitting}
+If $(X_n)_{n \in \mathbb{N}_0}$ is an irreducible Markov chain on a non-empty finite state space $S$, then for every state $j \in S$,
+$$
+\sup_{i \in S} \mathbb{E}^i[T_j] < \infty,
+$$
+where $T_j := T_{\{j\}} = \inf\{n \ge 0 : X_n = j\}$ denotes the hitting time of the singleton $\{j\}$.
+:::
+
+::: {.proof}
+## Proof of @cor-irreducible-finite-hitting
+Fix a target state $j \in S$ and take $B = \{j\}$, so $B^c = S \setminus \{j\}$. If $S = \{j\}$, then $T_j = 0$ $\mathbb{P}^j$-almost surely and there is nothing to prove. Otherwise, by irreducibility (@def-irreducible), for each $i \in S \setminus \{j\}$ there exists an integer $n_i \ge 1$ such that
+$$
+\varepsilon_i := q^{n_i}(i, j) = \mathbb{P}^i(X_{n_i} = j) > 0.
+$$
+Because $S \setminus \{j\}$ is finite and non-empty, we may define
+$$
+\delta := \min_{i \in S \setminus \{j\}} \varepsilon_i > 0 \quad \text{and} \quad N := \max_{i \in S \setminus \{j\}} n_i \in \{1, 2, \dots\}.
+$$
+For $i \in S \setminus \{j\}$, if $X_{n_i} = j$, then $T_j \le n_i \le N$. That is,
+$$
+\{X_{n_i} = j\} \subseteq \{T_j \le n_i\} \subseteq \{T_j \le N\},
+$$
+and hence, by monotonicity of $\mathbb{P}^i$,
+$$
+\mathbb{P}^i(T_j \le N) \ge \mathbb{P}^i(X_{n_i} = j) = \varepsilon_i \ge \delta \qquad \text{for all } i \in S \setminus \{j\}.
+$$
+Therefore, the hypothesis @eq-uniform-reach of @prp-uniform-hitting is satisfied with $B = \{j\}$, $N$, and $\delta$, and @prp-uniform-hitting yields $\sup_{i \in S} \mathbb{E}^i[T_j] \le N/\delta < \infty$.
+:::
+
+---
+
+## Return Times
+
+Suppose we start a Markov chain in state $x$. Will it ever return to $x$, and if so, what can we say about the expected return time? We continue to assume that $S$ is countable with $\mathcal{B} = \mathcal{P}(S)$.
+
+::: {#def-passage-return-time}
+For each state $j \in S$, the **first passage time** to $j$ is the path functional $\tau_j : S^{\mathbb{N}_0} \to \{1, 2, \dots\} \cup \{\infty\}$ defined by
+$$
+\tau_j(\underline{x}) := \inf\{n \ge 1 : x_n = j\}, \, \underline{x} = (x_0, x_1, \dots) \in S^{\mathbb{N}_0},
+$$ {#eq-passage-time}
+with $\inf \emptyset = \infty$; as before, we also write $\tau_j$ for the random variable $\tau_j(X)$. With the shift $\theta(x_0, x_1, x_2, \dots) := (x_1, x_2, \dots)$, we have $\tau_j = 1 + T_j \circ \theta$ on every path, so $\tau_j$ is measurable; it is the functional $T_j^+$ of @rem-null-recurrence.
+
+- On $\{X_0 \neq j\}$, the index $n = 0$ cannot satisfy $X_0 = j$, so $\tau_j = T_j$. In particular, if $i \neq j$, then $\tau_j = T_j$ $\mathbb{P}^i$-almost surely.
+- Under $\mathbb{P}^i$, the random variable $\tau_i$ is called the **first return time** to state $i$.
+:::
+
+::: {#def-recurrence}
+A state $i \in S$ is called **recurrent** if $\mathbb{P}^i(\tau_i < \infty) = 1$, **positive recurrent** if it is recurrent and $\mathbb{E}^i[\tau_i] < \infty$, and **null recurrent** if it is recurrent and $\mathbb{E}^i[\tau_i] = \infty$ (cf. @rem-null-recurrence).
+:::
+
+Since $\mathbb{E}^i[\tau_i] < \infty$ forces $\mathbb{P}^i(\tau_i = \infty) = 0$, a state $i$ is positive recurrent if and only if $\mathbb{E}^i[\tau_i] < \infty$.
+
+::: {#prp-return-time-bound}
+Let $(X_n)_{n \in \mathbb{N}_0}$ be a Markov chain on a countable state space $S$ with transition matrix $q$, and fix a state $i \in S$. Suppose that
+$$
+H := \sup_{j \in S} \mathbb{E}^j[T_i] < \infty.
+$$
+Then
+$$
+\sup_{k \in S} \mathbb{E}^k[\tau_i] \le H + 1 < \infty.
+$$
+In particular, $\mathbb{E}^i[\tau_i] \le H + 1 < \infty$, so $i$ is positive recurrent.
+:::
+
+::: {.proof}
+## Proof of @prp-return-time-bound
+We prove that $\mathbb{E}^k[\tau_i] \le H + 1$ for every $k \in S$. For $k \neq i$, @def-passage-return-time gives $\tau_i = T_i$ $\mathbb{P}^k$-almost surely, so
+$$
+\mathbb{E}^k[\tau_i] = \mathbb{E}^k[T_i] \le H \le H + 1 \quad \text{for all } k \neq i.
+$$
+It remains to treat $k = i$. For every $x_0 \in S$ and every path $\underline{y} = (y_0, y_1, \dots) \in S^{\mathbb{N}_0}$, the prepended path $(x_0, \underline{y}) = (x_0, y_0, y_1, \dots)$ has $n$-th coordinate $y_{n-1}$ for $n \ge 1$, so
+$$
+\tau_i(x_0, \underline{y}) = \inf\{n \ge 1 : y_{n-1} = i\} = 1 + \inf\{m \ge 0 : y_m = i\} = 1 + T_i(\underline{y}).
+$$
+Since $\tau_i \in \mathcal{B}_+(S^{\mathbb{N}_0})$, the discrete first-step formula @eq-first-step-discrete (applied with $x = i$ and $F = \tau_i$) gives, with all quantities in $[0, \infty]$,
+$$
+\begin{aligned}
+\mathbb{E}^i[\tau_i]
+&= \sum_{j \in S} q(i, j)\, \mathbb{E}^j\big[\tau_i(i, X)\big]
+= \sum_{j \in S} q(i, j)\, \big(1 + \mathbb{E}^j[T_i]\big) \\
+&= 1 + \sum_{j \neq i} q(i, j)\, \mathbb{E}^j[T_i],
+\end{aligned}
+$$ {#eq-return-first-step}
+where we used $\sum_{j \in S} q(i, j) = 1$ and $\mathbb{E}^i[T_i] = 0$. Using $\mathbb{E}^j[T_i] \le H$ for all $j$ and $q(i, j) \ge 0$, we conclude that
+$$
+\mathbb{E}^i[\tau_i] \le 1 + H \sum_{j \neq i} q(i, j) = 1 + H\, \big(1 - q(i, i)\big) \le 1 + H.
+$$
+Combining the cases $k = i$ and $k \neq i$ yields $\sup_{k \in S} \mathbb{E}^k[\tau_i] \le H + 1$. Positive recurrence of $i$ follows from the observation following @def-recurrence.
+:::
+
+::: {.remark}
+The identity @eq-return-first-step holds in $[0, \infty]$ without assuming $H < \infty$. It shows that $\mathbb{E}^i[\tau_i] < \infty$ if and only if $\sum_{j \neq i} q(i, j)\, \mathbb{E}^j[T_i] < \infty$, so only the states reachable from $i$ in one step matter. For the simple symmetric random walk on $\mathbb{Z}$, both neighbours have $\mathbb{E}^{b \pm 1}[T_b] = \infty$, which gives null recurrence (@rem-null-recurrence).
+:::
+
+::: {.remark}
+By @cor-irreducible-finite-hitting, the hypothesis $\sup_{j \in S} \mathbb{E}^j[T_i] < \infty$ holds for every state $i \in S$ whenever $(X_n)_{n \in \mathbb{N}_0}$ is an irreducible Markov chain on a non-empty finite state space $S$. Consequently, @prp-return-time-bound applies to every irreducible finite-state Markov chain: every state $i \in S$ has finite expected return time, $\sup_{k \in S} \mathbb{E}^k[\tau_i] < \infty$, and in particular every state is positive recurrent (@def-recurrence).
+:::
+
+## Takeaways
+
+- **Tail-sum bound.** For any $\overline{\mathbb{N}}_0$-valued random variable $T$ and any integer $N \ge 1$, $\mathbb{E}[T] \le N\, \mathbb{E}\lceil T/N \rceil = N \sum_{k \ge 0} \mathbb{P}(T > kN)$ (@lem-tail-bound). Finite expectation therefore follows from summable tails sampled along the multiples of $N$.
+- **Uniform reachability gives geometric tails.** If from every $x \in B^c$ the chain enters $B$ within $N$ steps with probability at least $\delta > 0$, then $\mathbb{P}^x(T_B > kN) \le (1 - \delta)^k$ and $\sup_{x \in S} \mathbb{E}^x[T_B] \le N/\delta$ (@prp-uniform-hitting). In particular, $B$ is reached almost surely from every starting point.
+- **Restricted operators are controlled only off $B$.** The tail $\mathbb{P}^x(T_B > n)$ equals $(Q_{B^c}^n \mathbf{1})(x)$ only for $x \in B^c$ (@eq-qb-power), and the hypothesis bounds $Q_{B^c}^N \mathbf{1}$ only there. The geometric decay must be propagated through $\sup_{B^c}$, using that $Q_{B^c} g$ depends only on $g|_{B^c}$; the supremum over all of $S$ need not decay at rate $(1 - \delta)^k$.
+- **Reducibility breaks finiteness.** On a finite state space with a closed proper subset $S_2$, the complement $S_1$ is never reached from $S_2$, so $\mathbb{E}^x[T_{S_1}] = \infty$ for $x \in S_2$ (@exm-reducible-finite).
+- **Finite irreducible chains.** Irreducibility (@def-irreducible) and finiteness of $S$ give a uniform number of steps $N$ and a uniform probability $\delta$ for reaching any fixed state $j$, so $\sup_i \mathbb{E}^i[T_j] < \infty$ (@cor-irreducible-finite-hitting).
+- **Return times via first-step analysis.** The first return time satisfies $\tau_i = 1 + T_i \circ \theta$, and first-step analysis gives $\mathbb{E}^i[\tau_i] = 1 + \sum_{j \neq i} q(i, j)\, \mathbb{E}^j[T_i]$ in $[0, \infty]$ (@eq-return-first-step). Uniformly bounded mean hitting times of $i$ therefore yield $\sup_k \mathbb{E}^k[\tau_i] \le 1 + \sup_j \mathbb{E}^j[T_i]$ (@prp-return-time-bound).
+- **Positive recurrence.** Every state of an irreducible finite-state Markov chain is positive recurrent (@def-recurrence). This contrasts with the simple symmetric random walk on $\mathbb{Z}$, which is irreducible on an infinite state space and whose states are null recurrent (Lecture 42.2).
