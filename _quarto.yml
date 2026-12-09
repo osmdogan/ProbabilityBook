@@ -122,6 +122,7 @@ book:
         - 43-1-First-Step-Recursion.qmd
         - 43-2-Biased-Radom-Walks.qmd
         - 44-1-Finite-Expectation-Hitting-Times.qmd
+        - 44-2-Invariant-Distributions.qmd
         
 
 

@@ -6,7 +6,7 @@
       "source": [
         "# Lecture 25.1: The Riemann-Lebesgue Lemma"
       ],
-      "id": "bcd4a15d"
+      "id": "7205fc98"
     },
     {
       "cell_type": "code",
@@ -17,7 +17,7 @@
         "import seaborn as sns\n",
         "sns.set_theme(style=\"darkgrid\", palette=\"muted\")"
       ],
-      "id": "52c1d018",
+      "id": "793c80d0",
       "execution_count": null,
       "outputs": []
     },
@@ -45,7 +45,7 @@
         "\\end{cases}\n",
         "$$"
       ],
-      "id": "545b08aa"
+      "id": "23745144"
     },
     {
       "cell_type": "code",
@@ -81,7 +81,7 @@
         "2. **Cauchy Distribution** (Continuous, non-smooth derivative at 0):\n",
         "   $$\\hat{f}(\\xi) = e^{-|\\xi|}$$"
       ],
-      "id": "2f00c4dd"
+      "id": "30e335f5"
     },
     {
       "cell_type": "code",
@@ -117,7 +117,7 @@
         "3. **Standard Normal Distribution** $\\mathcal{N}(0, 1)$ (Smooth Gaussian decay):\n",
         "   $$\\hat{f}(\\xi) = e^{-\\xi^2 / 2}$$\n"
       ],
-      "id": "3aebc1e7"
+      "id": "d5e65e26"
     },
     {
       "cell_type": "code",
@@ -153,7 +153,7 @@
         "4. **Symmetric Discrete Measure** $\\mu = \\frac{1}{2}\\delta_1 + \\frac{1}{2}\\delta_{-1}$ (Purely oscillatory, no decay):\n",
         "   $$\\phi(\\xi) = \\cos(\\xi)$$"
       ],
-      "id": "b80bc73f"
+      "id": "ec52db5b"
     },
     {
       "cell_type": "code",
@@ -339,7 +339,7 @@
         "\n",
         "**Continuity of $\\hat{f}$:** For any $\\xi_0 \\in \\mathbb{R}^d$, we have $|\\hat{f}(\\xi) - \\hat{f}(\\xi_0)| \\le \\int_{\\mathbb{R}^d} |f(x)| \\, |e^{i\\langle x, \\xi\\rangle} - e^{i\\langle x, \\xi_0\\rangle}| \\, d\\lambda(x)$. As $\\xi \\to \\xi_0$, the integrand converges pointwise to $0$ and is dominated by $2|f(x)| \\in L^1$, so DCT gives $\\hat{f}(\\xi) \\to \\hat{f}(\\xi_0)$. Thus $\\hat{f} \\in C_0(\\mathbb{R}^d)$, completing the proof."
       ],
-      "id": "3f3ef73c"
+      "id": "8b58ed78"
     }
   ],
   "metadata": {
