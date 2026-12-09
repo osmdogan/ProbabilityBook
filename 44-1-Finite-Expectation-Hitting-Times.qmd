@@ -63,6 +63,8 @@ $$
 which completes the proof.
 :::
 
+The next result is the uniform hitting time bound for Markov chains. It says that if from every starting point outside $B$, the chain reaches $B$ within $N$ steps with probability at least $\delta>0$, then the tail probabilities of the hitting time decay geometrically and the expected hitting time is uniformly bounded. The intuitive message is: If you always have a fair chance of reaching $B$ soon, you can't avoid $B$ for long.
+
 ::: {#prp-uniform-hitting}
 Let $B \in \mathcal{B}$. Suppose there exist an integer $N \ge 1$ and a constant $\delta \in (0, 1]$ (uniform in $x$) such that
 $$
@@ -166,6 +168,8 @@ $$
 Requiring only $n \ge 0$ in @def-irreducible gives an equivalent definition. For $x \neq y$ this is clear, since $q^0(x, y) = 0$. For $x = y$: if $S = \{x\}$, then $q(x, x) = 1 > 0$; otherwise, choose $y \neq x$ and $n, m \ge 1$ with $q^n(x, y) > 0$ and $q^m(y, x) > 0$, so that $q^{n+m}(x, x) \ge q^n(x, y)\, q^m(y, x) > 0$ by Chapman–Kolmogorov.
 :::
 
+The next corollary shows that for irreducible Markov chains on finite state spaces, the expected hitting time of any state is uniformly bounded across all starting states. Its message is: irreducibility prevents the chain from getting "stuck" away from any particular state, ensuring that every state is reached in finite expected time from any starting point (for if you can get anywhere from anywhere, and there are only finitely many places to be, you'll get to $j$ quickly on average.)
+
 ::: {#cor-irreducible-finite-hitting}
 If $(X_n)_{n \in \mathbb{N}_0}$ is an irreducible Markov chain on a non-empty finite state space $S$, then for every state $j \in S$,
 $$
@@ -212,11 +216,19 @@ with $\inf \emptyset = \infty$; as before, we also write $\tau_j$ for the random
 - Under $\mathbb{P}^i$, the random variable $\tau_i$ is called the **first return time** to state $i$.
 :::
 
+Note that the only difference from the hitting time $T_j$ is whether time 0 counts:
+$$
+T_j=\inf\{n\ge 0: X_n=j\},\qquad \tau_j=\inf\{n\ge 1: X_n=j\}.
+$$
+* Hitting time $T_j$: the first time the chain is at $j$, including the starting moment.
+* First passage time $\tau_j$: the first time the chain is at $j$ after at least one step. The starting position is ignored.
+* Consider the relation $\tau_j = 1 + T_j\circ\theta$: it shows that the first passage time is just the hitting time of the shifted chain, plus one step to account for the shift. This relation is useful for deriving properties of $\tau_j$ from those of $T_j$.
+
 ::: {#def-recurrence}
 A state $i \in S$ is called **recurrent** if $\mathbb{P}^i(\tau_i < \infty) = 1$, **positive recurrent** if it is recurrent and $\mathbb{E}^i[\tau_i] < \infty$, and **null recurrent** if it is recurrent and $\mathbb{E}^i[\tau_i] = \infty$ (cf. @rem-null-recurrence).
 :::
 
-Since $\mathbb{E}^i[\tau_i] < \infty$ forces $\mathbb{P}^i(\tau_i = \infty) = 0$, a state $i$ is positive recurrent if and only if $\mathbb{E}^i[\tau_i] < \infty$.
+Since $\mathbb{E}^i[\tau_i] < \infty$ forces $\mathbb{P}^i(\tau_i = \infty) = 0$, a state $i$ is positive recurrent if and only if $\mathbb{E}^i[\tau_i] < \infty$. The next results provide conditions under which a state is guaranteed to be positive recurrent. It says: if every state reaches $i$ in uniformly bounded expected time, then returning to $i$ also takes bounded expected time.
 
 ::: {#prp-return-time-bound}
 Let $(X_n)_{n \in \mathbb{N}_0}$ be a Markov chain on a countable state space $S$ with transition matrix $q$, and fix a state $i \in S$. Suppose that
