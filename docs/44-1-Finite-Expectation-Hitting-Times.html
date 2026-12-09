@@ -766,7 +766,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./44-2-Invariant-Distributions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">95</span>&nbsp; <span class="chapter-title">Lecture 44.1 Finite Expectation of Hitting Times</span></span></a>
+ <span class="menu-text"><span class="chapter-number">95</span>&nbsp; <span class="chapter-title">Lecture 44.2 Invariant Distributions</span></span></a>
   </div>
 </li>
       </ul>
@@ -971,7 +971,12 @@ q^n(x, y) &gt; 0.
 </div>
 <p>Note that the only difference from the hitting time <span class="math inline">\(T_j\)</span> is whether time 0 counts: <span class="math display">\[
 T_j=\inf\{n\ge 0: X_n=j\},\qquad \tau_j=\inf\{n\ge 1: X_n=j\}.
-\]</span> * Hitting time <span class="math inline">\(T_j\)</span>: the first time the chain is at <span class="math inline">\(j\)</span>, including the starting moment. * First passage time <span class="math inline">\(\tau_j\)</span>: the first time the chain is at <span class="math inline">\(j\)</span> after at least one step. The starting position is ignored. * Consider the relation <span class="math inline">\(\tau_j = 1 + T_j\circ\theta\)</span>: it shows that the first passage time is just the hitting time of the shifted chain, plus one step to account for the shift. This relation is useful for deriving properties of <span class="math inline">\(\tau_j\)</span> from those of <span class="math inline">\(T_j\)</span>.</p>
+\]</span></p>
+<ul>
+<li>Hitting time <span class="math inline">\(T_j\)</span>: the first time the chain is at <span class="math inline">\(j\)</span>, including the starting moment.</li>
+<li>First passage time <span class="math inline">\(\tau_j\)</span>: the first time the chain is at <span class="math inline">\(j\)</span> after at least one step. The starting position is ignored.</li>
+<li>Consider the relation <span class="math inline">\(\tau_j = 1 + T_j\circ\theta\)</span>: it shows that the first passage time is just the hitting time of the shifted chain, plus one step to account for the shift. This relation is useful for deriving properties of <span class="math inline">\(\tau_j\)</span> from those of <span class="math inline">\(T_j\)</span>.</li>
+</ul>
 <div id="def-recurrence" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 94.3</strong></span> A state <span class="math inline">\(i \in S\)</span> is called <strong>recurrent</strong> if <span class="math inline">\(\mathbb{P}^i(\tau_i &lt; \infty) = 1\)</span>, <strong>positive recurrent</strong> if it is recurrent and <span class="math inline">\(\mathbb{E}^i[\tau_i] &lt; \infty\)</span>, and <strong>null recurrent</strong> if it is recurrent and <span class="math inline">\(\mathbb{E}^i[\tau_i] = \infty\)</span> (cf. <a href="42-2-Hitting-Times.html#rem-null-recurrence" class="quarto-xref">Remark&nbsp;<span>91.4</span></a>).</p>
 </div>
@@ -1429,8 +1434,8 @@ H := \sup_{j \in S} \mathbb{E}^j[T_i] &lt; \infty.
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./44-2-Invariant-Distributions.html" class="pagination-link" aria-label="Lecture 44.1 Finite Expectation of Hitting Times">
-        <span class="nav-page-text"><span class="chapter-number">95</span>&nbsp; <span class="chapter-title">Lecture 44.1 Finite Expectation of Hitting Times</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./44-2-Invariant-Distributions.html" class="pagination-link" aria-label="Lecture 44.2 Invariant Distributions">
+        <span class="nav-page-text"><span class="chapter-number">95</span>&nbsp; <span class="chapter-title">Lecture 44.2 Invariant Distributions</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

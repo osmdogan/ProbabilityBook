@@ -220,6 +220,7 @@ Note that the only difference from the hitting time $T_j$ is whether time 0 coun
 $$
 T_j=\inf\{n\ge 0: X_n=j\},\qquad \tau_j=\inf\{n\ge 1: X_n=j\}.
 $$
+
 * Hitting time $T_j$: the first time the chain is at $j$, including the starting moment.
 * First passage time $\tau_j$: the first time the chain is at $j$ after at least one step. The starting position is ignored.
 * Consider the relation $\tau_j = 1 + T_j\circ\theta$: it shows that the first passage time is just the hitting time of the shifted chain, plus one step to account for the shift. This relation is useful for deriving properties of $\tau_j$ from those of $T_j$.

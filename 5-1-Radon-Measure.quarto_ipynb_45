@@ -143,7 +143,7 @@
         "\n",
         "In the following, we use Python to visualize the CDF of the uniform distribution on $[0, 1]$."
       ],
-      "id": "5819976c"
+      "id": "0f34db29"
     },
     {
       "cell_type": "code",
@@ -199,7 +199,7 @@
         "\n",
         "In the following, we use Python to visualize the CDF of this discrete measure."
       ],
-      "id": "17a91967"
+      "id": "e2637a56"
     },
     {
       "cell_type": "code",
@@ -271,7 +271,7 @@
         "\n",
         "---"
       ],
-      "id": "e7a9d720"
+      "id": "18050680"
     }
   ],
   "metadata": {
